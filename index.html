@@ -256,7 +256,16 @@
       document.getElementById('p2t').innerText = d.p2t; document.getElementById('p2').innerText = d.p2;
       document.getElementById('p3pr').innerText = d.p3pr; document.getElementById('p3').innerText = d.p3;
       document.getElementById('faqTitle').innerText = d.faqTitle;
-      document.getElementById('q1').innerText = d.q1; document.getElementById('a1').innerText = d.a1;
-      document.getElementById('q2').innerText = d.q2; document.getElementById('a2').innerText = d.a2;
-      document.getElementById('q3').innerText = d.q3; document.getElementById('a3').innerText = d.a3;
-      document.getElementById('
+            document.getElementById('fCta').innerText = d.fCta;
+      const link = 'https://wa.me' + WA + '?text=' + encodeURIComponent(d.msg);
+      document.getElementById('waTop').href = link;
+      document.getElementById('waHero').href = link;
+      document.getElementById('waBot').href = link;
+      renderTable();
+    }
+    function runSim() { simulated = true; renderTable(); }
+    setL('id');
+  </script>
+</body>
+</html>
+
