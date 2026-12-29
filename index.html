@@ -3,176 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RekapKilat | Jasa Automasi WhatsApp & Rekap Order Otomatis</title>
-  <meta name="description" content="Ubah chat pesanan WhatsApp menjadi laporan otomatis di Google Sheets, alarm kasir, dan pengingat tagihan tanpa tambah karyawan." />
+  <title>AutoOrder | WhatsApp Order Automation</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
-    a { text-decoration: none; }
-    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; max-width: 980px; margin: 0 auto; }
-    .brand { font-size: 20px; font-weight: 800; color: #047857; }
-    .brand span { color: #0f172a; }
-    .btn { display: inline-block; background: #059669; color: #ffffff; font-weight: 600; padding: 12px 22px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; transition: 0.2s; }
-    .btn:hover { background: #047857; }
-    .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-dark { background: #0f172a; color: #ffffff; width: 100%; text-align: center; }
-    .hero { text-align: center; padding: 56px 20px 44px; }
-    .badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 99px; margin-bottom: 16px; }
-    h1 { font-size: 34px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 16px; }
-    h1 span { color: #059669; }
-    .subtitle { color: #475569; max-width: 660px; margin: 0 auto 28px; font-size: 16px; }
-    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .card-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; margin-bottom: 36px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
-    .chat-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px; }
-    .bubble { background: #ffffff; border: 1px solid #d1fae5; padding: 14px; border-radius: 10px; font-size: 14px; margin: 12px 0 16px; }
-    .sheet-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 13px; margin-top: 12px; }
-    th { background: #0f172a; color: #ffffff; text-align: left; padding: 10px; }
-    td { padding: 10px; border-bottom: 1px solid #e2e8f0; }
-    .section-title { text-align: center; font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-    .section-desc { text-align: center; color: #64748b; font-size: 14px; margin-bottom: 24px; }
-    .price-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .price-card.featured { border: 2px solid #059669; }
-    .price { font-size: 26px; font-weight: 800; color: #047857; margin: 12px 0; }
-    .price span { font-size: 13px; font-weight: 400; color: #64748b; }
-    ul.fitur { list-style: none; margin: 16px 0 24px; font-size: 14px; color: #475569; }
-    ul.fitur li { margin-bottom: 8px; }
-    footer { background: #0f172a; color: #ffffff; text-align: center; padding: 48px 20px; margin-top: 48px; }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+    body{background:#090d16;color:#f1f5f9;line-height:1.6}
+    .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #1e293b}
+    .logo{font-weight:800;font-size:20px;color:#38bdf8}
+    .lang{display:flex;gap:6px;background:#111827;padding:4px;border-radius:99px;border:1px solid #1e293b}
+    .lang button{background:none;border:none;color:#94a3b8;padding:5px 12px;border-radius:99px;font-weight:700;cursor:pointer;font-size:12px}
+    .lang button.on{background:#0ea5e9;color:#090d16}
+    .hero{text-align:center;padding:64px 0 48px}
+    h1{font-size:36px;line-height:1.2;margin-bottom:16px}
+    h1 span{color:#38bdf8}
+    .sub{color:#94a3b8;max-width:620px;margin:0 auto 28px}
+    .btn{display:inline-block;background:#10b981;color:#052e16;font-weight:700;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;text-decoration:none}
+    .card{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:24px;margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+    th,td{padding:10px;border-bottom:1px solid #1e293b;text-align:left}
+    th{color:#38bdf8}
+    .price{font-size:24px;font-weight:800;color:#10b981;margin:10px 0}
+    footer{text-align:center;padding:40px 0;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px}
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <nav>
+      <div class="logo">AutoOrder</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="lang">
+          <button id="bId" class="on" onclick="setL('id')">ID</button>
+          <button id="bEn" onclick="setL('en')">EN</button>
+        </div>
+        <a id="waTop" href="#" target="_blank" class="btn">WhatsApp</a>
+      </div>
+    </nav>
 
-  <header>
-    <div class="nav">
-      <div class="brand">RekapKilat<span>.id</span></div>
-      <a href="https://wa.me." target="_blank" class="btn">Konsultasi Gratis</a>
-    </div>
-  </header>
-
-  <main class="container">
     <section class="hero">
-      <div class="badge">Solusi Operasional Bisnis • Bekasi, Jabodetabek & Nasional</div>
-      <h1>Kelola Pesanan WhatsApp Secara Otomatis.<br><span>Tanpa Rekap Manual 24 Jam Nonstop.</span></h1>
-      <p class="subtitle">Rapikan chat pelanggan menjadi tabel laporan Google Sheets otomatis, aktifkan notifikasi pesanan di meja kasir, dan kirim pengingat jatuh tempo tanpa menambah staf.</p>
-      <div class="cta-group">
-        <a href="https://wa.me." target="_blank" class="btn">Hubungi via WhatsApp</a>
-        <a href="#demo" class="btn btn-outline">Tes Simulasi Langsung</a>
-      </div>
+      <h1 id="tHero">Kelola Pesanan WhatsApp <span>Otomatis 24 Jam.</span></h1>
+      <p id="tSub" class="sub">Ubah chat masuk menjadi tabel laporan rapi, aktifkan notifikasi kasir, dan kirim pengingat tagihan tanpa rekap manual.</p>
+      <a id="waHero" href="#" target="_blank" class="btn">Konsultasi Gratis</a>
     </section>
 
-    <section id="demo" class="card-box">
-      <h2 class="section-title">Uji Coba Simulasi Kerja Sistem</h2>
-      <p class="section-desc">Tekan tombol hijau di bawah untuk melihat pesan pelanggan diproses menjadi data tabel otomatis.</p>
-      <div class="grid-2">
-        <div class="chat-box">
-          <strong style="font-size:13px;color:#065f46;">1. PESAN MASUK WHATSAPP</strong>
-          <div class="bubble">"Halo kak, pesan paket katering ayam bakar 15 porsi buat besok jam 12 siang. Atas nama Budi, alamat Jl. Melati No. 10 Tambun."</div>
-          <button id="tombolTes" onclick="mulaiTes()" class="btn" style="width:100%;">▶ Jalankan Simulasi</button>
+    <section class="card">
+      <h2 id="tSim" style="margin-bottom:14px">Simulasi Otomatis (3 Detik)</h2>
+      <div class="grid">
+        <div>
+          <p id="tChat" style="background:#090d16;padding:14px;border-radius:10px;font-size:14px;margin-bottom:12px">"Pesan 15 paket ayam bakar besok jam 12 siang atas nama Budi."</p>
+          <button id="bRun" class="btn" style="width:100%" onclick="runSim()">▶ Jalankan Simulasi</button>
         </div>
-        <div class="sheet-box">
-          <strong style="font-size:13px;color:#334155;">2. HASIL TABEL GOOGLE SHEETS OTOMATIS</strong>
+        <div>
           <table>
-            <thead>
-              <tr><th>Pemesan</th><th>Menu</th><th>Jumlah</th><th>Jadwal & Lokasi</th></tr>
-            </thead>
-            <tbody id="isiTabel">
-              <tr><td colspan="4" style="text-align:center;color:#94a3b8;">Menunggu tombol simulasi ditekan...</td></tr>
-            </tbody>
+            <thead><tr><th>Nama</th><th>Menu</th><th>Qty</th><th>Jadwal</th></tr></thead>
+            <tbody id="tBody"><tr><td colspan="4" style="color:#64748b">Klik tombol simulasi...</td></tr></tbody>
           </table>
-          <p id="infoSukses" style="display:none;color:#047857;font-size:13px;font-weight:600;margin-top:12px;">✓ Pesanan tercatat otomatis & konfirmasi terkirim dalam 2 detik!</p>
         </div>
       </div>
     </section>
 
-    <section style="margin-bottom:44px;">
-      <h2 class="section-title">Kendala Operasional yang Sering Terjadi</h2>
-      <div class="grid-3">
-        <div class="card-box" style="margin-bottom:0;">
-          <h3 style="margin-bottom:8px;">Respon Chat Terlambat</h3>
-          <p style="font-size:14px;color:#475569;">Pesan menumpuk pada jam ramai membuat calon pembeli beralih ke penjual lain.</p>
-        </div>
-        <div class="card-box" style="margin-bottom:0;">
-          <h3 style="margin-bottom:8px;">Kesalahan Input Data</h3>
-          <p style="font-size:14px;color:#475569;">Menyalin rincian pesanan dan alamat satu per satu ke spreadsheet rawan keliru.</p>
-        </div>
-        <div class="card-box" style="margin-bottom:0;">
-          <h3 style="margin-bottom:8px;">Jadwal & Tagihan Terlupa</h3>
-          <p style="font-size:14px;color:#475569;">Catatan manual membuat jadwal kirim atau jatuh tempo pembayaran sering terlewat.</p>
-        </div>
+    <section class="grid">
+      <div class="card">
+        <h3>Starter</h3>
+        <div class="price">Rp750.000</div>
+        <p id="p1" style="color:#94a3b8;font-size:14px">Rekap order WA otomatis ke tabel + balasan konfirmasi instan.</p>
+      </div>
+      <div class="card" style="border-color:#0ea5e9">
+        <h3>Operasional</h3>
+        <div class="price">Rp1.500.000</div>
+        <p id="p2" style="color:#94a3b8;font-size:14px">Semua fitur Starter + notifikasi grup dapur / alarm kasir.</p>
+      </div>
+      <div class="card">
+        <h3>Custom</h3>
+        <div class="price">Mulai Rp2.000.000</div>
+        <p id="p3" style="color:#94a3b8;font-size:14px">Pengingat tagihan jatuh tempo + laporan harian otomatis.</p>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Paket Pemasangan Sistem</h2>
-      <p class="section-desc">Biaya sekali pasang di awal, jauh lebih hemat dibanding merekrut karyawan tambahan.</p>
-      <div class="grid-3">
-        <div class="price-card">
-          <div>
-            <h3>Paket Dasar</h3>
-            <div class="price">Rp750.000 <span>/ sekali pasang</span></div>
-            <ul class="fitur">
-              <li>✓ Pencatatan pesanan otomatis ke tabel</li>
-              <li>✓ Balasan konfirmasi order instan</li>
-              <li>✓ Estimasi selesai 1–2 hari</li>
-            </ul>
-          </div>
-          <a href="https://wa.me." target="_blank" class="btn btn-dark">Pilih Paket Dasar</a>
-        </div>
-
-        <div class="price-card featured">
-          <div>
-            <span class="badge" style="margin-bottom:8px;">Rekomendasi Utama</span>
-            <h3>Paket Operasional</h3>
-            <div class="price">Rp1.500.000 <span>/ sekali pasang</span></div>
-            <ul class="fitur">
-              <li>✓ Semua fitur Paket Dasar</li>
-              <li>✓ Notifikasi grup dapur / alarm kasir</li>
-              <li>✓ Cek status pesanan mandiri</li>
-            </ul>
-          </div>
-          <a href="https://wa.me." target="_blank" class="btn" style="width:100%;text-align:center;">Pilih Paket Operasional</a>
-        </div>
-
-        <div class="price-card">
-          <div>
-            <h3>Paket Tagihan & Custom</h3>
-            <div class="price">Mulai Rp2.000.000</div>
-            <ul class="fitur">
-              <li>✓ Pengingat jatuh tempo tagihan</li>
-              <li>✓ Ringkasan omzet harian ke pemilik</li>
-              <li>✓ Penyesuaian alur kerja khusus</li>
-            </ul>
-          </div>
-          <a href="https://wa.me." target="_blank" class="btn btn-dark">Konsultasi Khusus</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <h2 style="margin-bottom:12px;">Siap Merapikan Alur Pesanan Usaha Anda?</h2>
-      <p style="color:#cbd5e1;font-size:14px;margin-bottom:24px;">Diskusikan kebutuhan bisnis Anda sekarang dan dapatkan contoh simulasinya.</p>
-      <a href="https://wa.me." target="_blank" class="btn">Chat WhatsApp Sekarang</a>
-      <p style="color:#64748b;font-size:12px;margin-top:32px;">© 2027 RekapKilat.id</p>
-    </div>
-  </footer>
+    <footer>© 2027 AutoOrder</footer>
+  </div>
 
   <script>
-    function mulaiTes() {
-      const btn = document.getElementById('tombolTes');
-      btn.innerText = 'Memproses data...';
-      setTimeout(() => {
-        document.getElementById('isiTabel').innerHTML = '<tr style="background:#ecfdf5;"><td><strong>Budi</strong></td><td>Ayam Bakar</td><td>15</td><td>Besok 12.00 • Jl. Melati 10</td></tr>';
-        document.getElementById('infoSukses').style.display = 'block';
-        btn.innerText = '✓ Simulasi Berhasil (Klik Ulang)';
-      }, 600);
+    const WA = "6281779487346";
+    const data = {
+      id: {
+        hero: 'Kelola Pesanan WhatsApp <span>Otomatis 24 Jam.</span>',
+        sub: 'Ubah chat masuk menjadi tabel laporan rapi, aktifkan notifikasi kasir, dan kirim pengingat tagihan tanpa rekap manual.',
+        cta: 'Konsultasi Gratis',
+        sim: 'Simulasi Otomatis (3 Detik)',
+        run: '▶ Jalankan Simulasi',
+        p1: 'Rekap order WA otomatis ke tabel + balasan konfirmasi instan.',
+        p2: 'Semua fitur Starter + notifikasi grup dapur / alarm kasir.',
+        p3: 'Pengingat tagihan jatuh tempo + laporan harian otomatis.',
+        msg: 'Halo AutoOrder, saya ingin konsultasi sistem automasi.'
+      },
+      en: {
+        hero: 'Automate WhatsApp Orders <span>24/7 Nonstop.</span>',
+        sub: 'Turn messy incoming chats into clean spreadsheet reports, trigger counter alerts, and send automatic billing reminders.',
+        cta: 'Free Consultation',
+        sim: 'Live 3-Second Simulation',
+        run: '▶ Run Simulation',
+        p1: 'Auto-extract WA orders to sheets + instant confirmation reply.',
+        p2: 'All Starter features + kitchen group alerts / counter buzzer.',
+        p3: 'Automated due-date reminders + daily owner summary.',
+        msg: 'Hi AutoOrder, I would like a free consultation.'
+      }
+    };
+    function setL(l) {
+      const d = data[l];
+      document.getElementById('bId').className = l === 'id' ? 'on' : '';
+      document.getElementById('bEn').className = l === 'en' ? 'on' : '';
+      document.getElementById('tHero').innerHTML = d.hero;
+      document.getElementById('tSub').innerText = d.sub;
+      document.getElementById('waHero').innerText = d.cta;
+      document.getElementById('tSim').innerText = d.sim;
+      document.getElementById('bRun').innerText = d.run;
+      document.getElementById('p1').innerText = d.p1;
+      document.getElementById('p2').innerText = d.p2;
+      document.getElementById('p3').innerText = d.p3;
+      const link = `https://wa.me{WA}?text=${encodeURIComponent(d.msg)}`;
+      document.getElementById('waTop').href = link;
+      document.getElementById('waHero').href = link;
     }
+    function runSim() {
+      document.getElementById('tBody').innerHTML = '<tr><td><b>Budi</b></td><td>Ayam Bakar</td><td>15</td><td>Besok 12:00</td></tr>';
+    }
+    setL('id');
   </script>
 </body>
 </html>
