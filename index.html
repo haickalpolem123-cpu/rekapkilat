@@ -1,30 +1,37 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>AutoOrder | WhatsApp Order Automation</title>
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
     body{background:#090d16;color:#f1f5f9;line-height:1.6}
     .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #1e293b}
-    .logo{font-weight:800;font-size:20px;color:#38bdf8}
-    .lang{display:flex;gap:6px;background:#111827;padding:4px;border-radius:99px;border:1px solid #1e293b}
-    .lang button{background:none;border:none;color:#94a3b8;padding:5px 12px;border-radius:99px;font-weight:700;cursor:pointer;font-size:12px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#090d16e6;backdrop-filter:blur(8px);z-index:10}
+    .logo{font-weight:800;font-size:21px;color:#38bdf8;letter-spacing:-0.5px}
+    .lang{display:flex;gap:4px;background:#111827;padding:4px;border-radius:99px;border:1px solid #1e293b}
+    .lang button{background:none;border:none;color:#94a3b8;padding:5px 12px;border-radius:99px;font-weight:700;cursor:pointer;font-size:12px;transition:.2s}
     .lang button.on{background:#0ea5e9;color:#090d16}
     .hero{text-align:center;padding:64px 0 48px}
-    h1{font-size:36px;line-height:1.2;margin-bottom:16px}
+    h1{font-size:38px;line-height:1.2;margin-bottom:16px;font-weight:800}
     h1 span{color:#38bdf8}
-    .sub{color:#94a3b8;max-width:620px;margin:0 auto 28px}
-    .btn{display:inline-block;background:#10b981;color:#052e16;font-weight:700;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;text-decoration:none}
-    .card{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:24px;margin-bottom:28px}
+    .sub{color:#94a3b8;max-width:620px;margin:0 auto 28px;font-size:16px}
+    .btn{display:inline-block;background:#10b981;color:#052e16;font-weight:700;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;font-size:14px;transition:.2s}
+    .btn:hover{background:#34d399}
+    .sec-title{text-align:center;font-size:24px;font-weight:800;margin:48px 0 8px}
+    .sec-sub{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:24px}
+    .card{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:24px;margin-bottom:24px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
     th,td{padding:10px;border-bottom:1px solid #1e293b;text-align:left}
     th{color:#38bdf8}
     .price{font-size:24px;font-weight:800;color:#10b981;margin:10px 0}
-    footer{text-align:center;padding:40px 0;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px}
+    .step-num{display:inline-block;background:#0ea5e920;color:#38bdf8;font-weight:800;font-size:12px;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+    .faq-q{font-weight:700;color:#f8fafc;margin-bottom:6px;font-size:15px}
+    .faq-a{color:#94a3b8;font-size:14px}
+    footer{text-align:center;padding:48px 0;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:48px}
   </style>
 </head>
 <body>
@@ -41,93 +48,179 @@
     </nav>
 
     <section class="hero">
-      <h1 id="tHero">Kelola Pesanan WhatsApp <span>Otomatis 24 Jam.</span></h1>
-      <p id="tSub" class="sub">Ubah chat masuk menjadi tabel laporan rapi, aktifkan notifikasi kasir, dan kirim pengingat tagihan tanpa rekap manual.</p>
-      <a id="waHero" href="#" target="_blank" class="btn">Konsultasi Gratis</a>
+      <h1 id="tHero"></h1>
+      <p id="tSub" class="sub"></p>
+      <a id="waHero" href="#" target="_blank" class="btn"></a>
     </section>
 
     <section class="card">
-      <h2 id="tSim" style="margin-bottom:14px">Simulasi Otomatis (3 Detik)</h2>
+      <h2 id="tSim" style="margin-bottom:6px"></h2>
+      <p id="tSimSub" style="color:#94a3b8;font-size:14px;margin-bottom:16px"></p>
       <div class="grid">
         <div>
-          <p id="tChat" style="background:#090d16;padding:14px;border-radius:10px;font-size:14px;margin-bottom:12px">"Pesan 15 paket ayam bakar besok jam 12 siang atas nama Budi."</p>
-          <button id="bRun" class="btn" style="width:100%" onclick="runSim()">▶ Jalankan Simulasi</button>
+          <p id="tChat" style="background:#090d16;padding:14px;border-radius:10px;font-size:14px;margin-bottom:12px;border:1px solid #1e293b"></p>
+          <button id="bRun" class="btn" style="width:100%" onclick="runSim()"></button>
         </div>
         <div>
           <table>
-            <thead><tr><th>Nama</th><th>Menu</th><th>Qty</th><th>Jadwal</th></tr></thead>
-            <tbody id="tBody"><tr><td colspan="4" style="color:#64748b">Klik tombol simulasi...</td></tr></tbody>
+            <thead><tr><th id="th1"></th><th id="th2"></th><th id="th3"></th><th id="th4"></th></tr></thead>
+            <tbody id="tBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="grid">
+    <h2 id="howTitle" class="sec-title"></h2>
+    <p id="howSub" class="sec-sub"></p>
+    <div class="grid">
+      <div class="card"><span class="step-num">01</span><h3 id="s1t" style="margin-bottom:6px"></h3><p id="s1d" class="faq-a"></p></div>
+      <div class="card"><span class="step-num">02</span><h3 id="s2t" style="margin-bottom:6px"></h3><p id="s2d" class="faq-a"></p></div>
+      <div class="card"><span class="step-num">03</span><h3 id="s3t" style="margin-bottom:6px"></h3><p id="s3d" class="faq-a"></p></div>
+    </div>
+
+    <h2 id="pkgTitle" class="sec-title"></h2>
+    <p id="pkgSub" class="sec-sub"></p>
+    <div class="grid">
       <div class="card">
         <h3>Starter</h3>
         <div class="price">Rp750.000</div>
-        <p id="p1" style="color:#94a3b8;font-size:14px">Rekap order WA otomatis ke tabel + balasan konfirmasi instan.</p>
+        <p id="p1" class="faq-a"></p>
       </div>
       <div class="card" style="border-color:#0ea5e9">
-        <h3>Operasional</h3>
+        <h3 id="p2t"></h3>
         <div class="price">Rp1.500.000</div>
-        <p id="p2" style="color:#94a3b8;font-size:14px">Semua fitur Starter + notifikasi grup dapur / alarm kasir.</p>
+        <p id="p2" class="faq-a"></p>
       </div>
       <div class="card">
         <h3>Custom</h3>
-        <div class="price">Mulai Rp2.000.000</div>
-        <p id="p3" style="color:#94a3b8;font-size:14px">Pengingat tagihan jatuh tempo + laporan harian otomatis.</p>
+        <div id="p3pr" class="price"></div>
+        <p id="p3" class="faq-a"></p>
       </div>
-    </section>
+    </div>
 
-    <footer>© 2027 AutoOrder</footer>
+    <h2 id="faqTitle" class="sec-title"></h2>
+    <div class="card">
+      <div style="margin-bottom:16px"><div id="q1" class="faq-q"></div><div id="a1" class="faq-a"></div></div>
+      <div style="margin-bottom:16px"><div id="q2" class="faq-q"></div><div id="a2" class="faq-a"></div></div>
+      <div><div id="q3" class="faq-q"></div><div id="a3" class="faq-a"></div></div>
+    </div>
+
+    <footer>
+      <p id="fCta" style="color:#f1f5f9;font-size:18px;font-weight:700;margin-bottom:14px"></p>
+      <a id="waBot" href="#" target="_blank" class="btn"></a>
+      <p style="margin-top:28px">© 2027 AutoOrder</p>
+    </footer>
   </div>
 
   <script>
     const WA = "6281779487346";
-    const data = {
+    let cur = 'id', simulated = false;
+    const dict = {
       id: {
         hero: 'Kelola Pesanan WhatsApp <span>Otomatis 24 Jam.</span>',
         sub: 'Ubah chat masuk menjadi tabel laporan rapi, aktifkan notifikasi kasir, dan kirim pengingat tagihan tanpa rekap manual.',
-        cta: 'Konsultasi Gratis',
+        cta: 'Konsultasi Gratis via WhatsApp',
         sim: 'Simulasi Otomatis (3 Detik)',
+        simSub: 'Klik tombol hijau untuk melihat chat pelanggan masuk ke laporan tabel secara instan.',
+        chat: '"Pesan 15 paket ayam bakar besok jam 12 siang atas nama Budi."',
         run: '▶ Jalankan Simulasi',
+        th: ['Nama','Menu','Jumlah','Jadwal'],
+        wait: 'Klik tombol simulasi di sebelah kiri...',
+        row: ['Budi','Ayam Bakar','15','Besok 12:00'],
+        howTitle: 'Cara Kerja Sistem',
+        howSub: 'Tanpa instal aplikasi baru, tetap memakai WhatsApp dan spreadsheet yang sudah ada.',
+        s1t: 'Pelanggan Kirim Chat', s1d: 'Pembeli memesan seperti biasa lewat WhatsApp bisnis Anda kapan saja.',
+        s2t: 'AI Merapikan Data', s2d: 'Sistem otomatis membaca nama, barang, jumlah, dan jadwal pengiriman dalam hitungan detik.',
+        s3t: 'Tercatat & Terkonfirmasi', s3d: 'Data langsung masuk ke Google Sheets, alarm kasir berbunyi, dan pembeli mendapat balasan otomatis.',
+        pkgTitle: 'Paket Instalasi',
+        pkgSub: 'Investasi sekali pasang, jauh lebih hemat dibanding menambah biaya admin bulanan.',
         p1: 'Rekap order WA otomatis ke tabel + balasan konfirmasi instan.',
-        p2: 'Semua fitur Starter + notifikasi grup dapur / alarm kasir.',
-        p3: 'Pengingat tagihan jatuh tempo + laporan harian otomatis.',
+        p2t: 'Operasional', p2: 'Semua fitur Starter + notifikasi grup dapur / alarm layar kasir.',
+        p3pr: 'Mulai Rp2.000.000', p3: 'Pengingat tagihan jatuh tempo otomatis + laporan harian pemilik.',
+        faqTitle: 'Pertanyaan Umum',
+        q1: 'Apakah nomor WhatsApp bisnis saya aman?',
+        a1: 'Ya, menggunakan jalur integrasi resmi dan terenkripsi tanpa mengubah cara Anda memakai WhatsApp sehari-hari.',
+        q2: 'Apakah karyawan harus belajar aplikasi rumit?',
+        a2: 'Tidak. Tim Anda cukup memantau tabel Google Sheets biasa atau notifikasi masuk.',
+        q3: 'Berapa lama proses pemasangannya?',
+        a3: 'Rata-rata 1 hingga 3 hari kerja setelah format alur pesanan disepakati.',
+        fCta: 'Siap Merapikan Alur Pesanan Bisnis Anda?',
         msg: 'Halo AutoOrder, saya ingin konsultasi sistem automasi.'
       },
       en: {
         hero: 'Automate WhatsApp Orders <span>24/7 Nonstop.</span>',
-        sub: 'Turn messy incoming chats into clean spreadsheet reports, trigger counter alerts, and send automatic billing reminders.',
-        cta: 'Free Consultation',
+        sub: 'Turn incoming chats into clean spreadsheet reports, trigger counter alerts, and send automatic billing reminders.',
+        cta: 'Free Consultation on WhatsApp',
         sim: 'Live 3-Second Simulation',
+        simSub: 'Click the green button to see a customer chat turn into a structured table row.',
+        chat: '"Order 15 grilled chicken packages for tomorrow at 12 noon under Budi."',
         run: '▶ Run Simulation',
+        th: ['Name','Item','Qty','Schedule'],
+        wait: 'Click the simulation button on the left...',
+        row: ['Budi','Grilled Chicken','15','Tomorrow 12:00'],
+        howTitle: 'How It Works',
+        howSub: 'No new apps to install—works seamlessly with your existing WhatsApp and spreadsheets.',
+        s1t: 'Customer Sends Chat', s1d: 'Buyers place orders naturally via your business WhatsApp anytime.',
+        s2t: 'AI Structures Data', s2d: 'The system extracts customer name, items, quantity, and schedule within seconds.',
+        s3t: 'Logged & Confirmed', s3d: 'Orders appear instantly in Google Sheets, counter alerts trigger, and buyers get auto-replies.',
+        pkgTitle: 'Setup Packages',
+        pkgSub: 'One-time setup fee—far more cost-effective than hiring extra admin staff.',
         p1: 'Auto-extract WA orders to sheets + instant confirmation reply.',
-        p2: 'All Starter features + kitchen group alerts / counter buzzer.',
-        p3: 'Automated due-date reminders + daily owner summary.',
+        p2t: 'Operational', p2: 'All Starter features + kitchen group alerts / counter buzzer.',
+        p3pr: 'From Rp2.000.000', p3: 'Automated due-date reminders + daily owner summary.',
+        faqTitle: 'Frequently Asked Questions',
+        q1: 'Is my business WhatsApp number safe?',
+        a1: 'Yes, it uses official encrypted integration channels without changing how you use WhatsApp daily.',
+        q2: 'Does my staff need to learn complex software?',
+        a2: 'No. Your team simply views standard Google Sheets tables or incoming notifications.',
+        q3: 'How long does setup take?',
+        a3: 'Typically 1 to 3 business days once your order workflow format is confirmed.',
+        fCta: 'Ready to Automate Your Business Orders?',
         msg: 'Hi AutoOrder, I would like a free consultation.'
       }
     };
+    function renderTable() {
+      const d = dict[cur];
+      document.getElementById('tBody').innerHTML = simulated
+        ? `<tr><td><b>${d.row[0]}</b></td><td>${d.row[1]}</td><td>${d.row[2]}</td><td>${d.row[3]}</td></tr>`
+        : `<tr><td colspan="4" style="color:#64748b">${d.wait}</td></tr>`;
+    }
     function setL(l) {
-      const d = data[l];
+      cur = l;
+      const d = dict[l];
       document.getElementById('bId').className = l === 'id' ? 'on' : '';
       document.getElementById('bEn').className = l === 'en' ? 'on' : '';
       document.getElementById('tHero').innerHTML = d.hero;
       document.getElementById('tSub').innerText = d.sub;
       document.getElementById('waHero').innerText = d.cta;
+      document.getElementById('waBot').innerText = d.cta;
       document.getElementById('tSim').innerText = d.sim;
+      document.getElementById('tSimSub').innerText = d.simSub;
+      document.getElementById('tChat').innerText = d.chat;
       document.getElementById('bRun').innerText = d.run;
+      ['th1','th2','th3','th4'].forEach((id,i)=>document.getElementById(id).innerText=d.th[i]);
+      document.getElementById('howTitle').innerText = d.howTitle;
+      document.getElementById('howSub').innerText = d.howSub;
+      document.getElementById('s1t').innerText = d.s1t; document.getElementById('s1d').innerText = d.s1d;
+      document.getElementById('s2t').innerText = d.s2t; document.getElementById('s2d').innerText = d.s2d;
+      document.getElementById('s3t').innerText = d.s3t; document.getElementById('s3d').innerText = d.s3d;
+      document.getElementById('pkgTitle').innerText = d.pkgTitle;
+      document.getElementById('pkgSub').innerText = d.pkgSub;
       document.getElementById('p1').innerText = d.p1;
-      document.getElementById('p2').innerText = d.p2;
-      document.getElementById('p3').innerText = d.p3;
+      document.getElementById('p2t').innerText = d.p2t; document.getElementById('p2').innerText = d.p2;
+      document.getElementById('p3pr').innerText = d.p3pr; document.getElementById('p3').innerText = d.p3;
+      document.getElementById('faqTitle').innerText = d.faqTitle;
+      document.getElementById('q1').innerText = d.q1; document.getElementById('a1').innerText = d.a1;
+      document.getElementById('q2').innerText = d.q2; document.getElementById('a2').innerText = d.a2;
+      document.getElementById('q3').innerText = d.q3; document.getElementById('a3').innerText = d.a3;
+      document.getElementById('fCta').innerText = d.fCta;
       const link = `https://wa.me{WA}?text=${encodeURIComponent(d.msg)}`;
       document.getElementById('waTop').href = link;
       document.getElementById('waHero').href = link;
+      document.getElementById('waBot').href = link;
+      renderTable();
     }
-    function runSim() {
-      document.getElementById('tBody').innerHTML = '<tr><td><b>Budi</b></td><td>Ayam Bakar</td><td>15</td><td>Besok 12:00</td></tr>';
-    }
+    function runSim() { simulated = true; renderTable(); }
     setL('id');
   </script>
 </body>
