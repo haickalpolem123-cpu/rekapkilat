@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RekapKilat — Jasa Automasi WhatsApp & Rekap Order Otomatis ke Google Sheets</title>
+  <meta name="description" content="Hemat biaya admin dan cegah salah catat pesanan. Sistem otomatis merekap chat order WhatsApp langsung ke Google Sheets, notifikasi kasir, & pengingat tagihan 24 jam." />
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="font-bold text-xl text-emerald-700 tracking-tight">RekapKilat<span class="text-slate-800">.id</span></div>
+      <a href="#kontak" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+        Konsultasi Gratis
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-4 pt-12 pb-16 text-center">
+    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+      Solusi Automasi Bisnis & UMKM • Bekasi, Jabodetabek & Seluruh Indonesia
+    </span>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-5">
+      Stop Rekap Pesanan WhatsApp Secara Manual.<br class="hidden md:inline" />
+      <span class="text-emerald-600">Biarkan Sistem Bekerja Otomatis 24 Jam.</span>
+    </h1>
+    <p class="text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Ubah chat pelanggan yang berantakan menjadi tabel rapi di Google Sheets, bunyikan notifikasi pesanan di meja kasir, dan kirim pengingat tagihan otomatis—tanpa instal aplikasi rumit.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="https://wa.me." target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition">
+        Konsultasi Gratis via WhatsApp
+      </a>
+      <a href="#simulasi" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 rounded-xl transition">
+        Coba Simulasi Cara Kerja
+      </a>
+    </div>
+  </section>
+
+  <!-- Simulasi Interaktif -->
+  <section id="simulasi" class="max-w-5xl mx-auto px-4 py-12">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">Simulasi Cara Kerja dalam 3 Detik</h2>
+        <p class="text-sm text-slate-600 mt-1">Klik tombol di bawah untuk melihat bagaimana chat WhatsApp otomatis berubah menjadi laporan rapi.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+        <!-- Kiri: Chat WhatsApp -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-emerald-800 uppercase mb-3">1. Chat Masuk di WhatsApp Bisnis</div>
+          <div class="bg-white p-3.5 rounded-lg shadow-xs text-sm text-slate-700 border border-emerald-100 mb-4">
+            "Halo min, mau pesan nasi box ayam bakar 15 porsi buat besok jam 12 siang. Atas nama Budi, kirim ke Jl. Melati No. 10 Tambun."
+          </div>
+          <button onclick="jalankanSimulasi()" id="btnSimulasi" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-lg transition cursor-pointer">
+            ▶ Jalankan Simulasi Otomatis
+          </button>
+        </div>
+
+        <!-- Kanan: Hasil Google Sheets -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-slate-700 uppercase mb-3">2. Otomatis Tercatat di Google Sheets</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse bg-white rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="p-2">Nama</th>
+                  <th class="p-2">Pesanan</th>
+                  <th class="p-2">Qty</th>
+                  <th class="p-2">Jadwal & Alamat</th>
+                </tr>
+              </thead>
+              <tbody id="tabelHasil">
+                <tr>
+                  <td colspan="4" class="p-4 text-center text-slate-400 italic">Klik tombol simulasi di sebelah kiri untuk melihat hasil...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="statusSimulasi" class="text-xs text-emerald-700 font-medium mt-3 hidden">
+            ✓ Data tercatat otomatis & balasan konfirmasi terkirim ke pelanggan dalam 2 detik!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Masalah Utama -->
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-center text-slate-900 mb-8">Masalah yang Sering Bikin Omzet Bocor</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Admin Lambat Balas</h3>
+        <p class="text-sm text-slate-600">Chat menumpuk di jam sibuk sehingga pelanggan keburu pindah ke toko sebelah sebelum sempat dilayani.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Salah Catat & Salah Kirim</h3>
+        <p class="text-sm text-slate-600">Menyalin nama, alamat, dan jumlah barang satu per satu dari WhatsApp ke Excel sangat rawan human error.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Tagihan & Jadwal Terlewat</h3>
+        <p class="text-sm text-slate-600">Pembayaran jatuh tempo atau jadwal reservasi pelanggan sering lupa diingatkan karena catatan tercecer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Layanan -->
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-center text-slate-900 mb-2">Pilihan Paket Instalasi</h2>
+    <p class="text-sm text-slate-600 text-center mb-8">Investasi sekali pasang, jauh lebih hemat dibanding menambah biaya gaji admin bulanan.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900">Paket Starter</h3>
+          <p class="text-xs text-slate-500 mb-4">Untuk toko online, agen grosir, katering</p>
+          <div class="text-2xl font-extrabold text-emerald-700 mb-4">Rp750.000 <span class="text-xs font-normal text-slate-500">/ sekali pasang</span></div>
+          <ul class="text-sm text-slate-600 space-y-2 mb-6">
+            <li>✓ Ekstrak order WA ke Google Sheets</li>
+            <li>✓ Balasan konfirmasi pesanan otomatis</li>
+            <li>✓ Pengerjaan 1–2 hari kerja</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="block text-center bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-lg">Pilih Paket Starter</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border-2 border-emerald-600 flex flex-col justify-between shadow-sm">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Paling Diminati</span>
+          <h3 class="font-bold text-lg text-slate-900 mt-2">Paket Operasional</h3>
+          <p class="text-xs text-slate-500 mb-4">Untuk resto, kafe, laundry, klinik, bengkel</p>
+          <div class="text-2xl font-extrabold text-emerald-700 mb-4">Rp1.500.000 <span class="text-xs font-normal text-slate-500">/ sekali pasang</span></div>
+          <ul class="text-sm text-slate-600 space-y-2 mb-6">
+            <li>✓ Semua fitur Paket Starter</li>
+            <li>✓ Notifikasi grup dapur / alarm layar kasir</li>
+            <li>✓ Cek status pesanan / jadwal otomatis</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-lg">Pilih Paket Operasional</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900">Paket Custom & Tagihan</h3>
+          <p class="text-xs text-slate-500 mb-4">Untuk kursus, sewa alat, distributor B2B</p>
+          <div class="text-2xl font-extrabold text-emerald-700 mb-4">Mulai Rp2.000.000</div>
+          <ul class="text-sm text-slate-600 space-y-2 mb-6">
+            <li>✓ Pengingat tagihan jatuh tempo otomatis</li>
+            <li>✓ Laporan rekap harian ke WA pemilik</li>
+            <li>✓ Alur kerja khusus sesuai SOP usaha</li>
+          </ul>
+        </div>
+        <a href="https://wa.me." target="_blank" class="block text-center bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-lg">Konsultasi Custom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & CTA -->
+  <footer id="kontak" class="bg-slate-900 text-white py-12 mt-8">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-2xl font-bold mb-3">Siap Merapikan Sistem Order Bisnis Anda?</h2>
+      <p class="text-sm text-slate-300 mb-6">Ceritakan alur bisnis Anda sekarang, kami bantu buatkan contoh simulasinya tanpa biaya konsultasi.</p>
+      <a href="https://wa.me." target="_blank" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition">
+        Hubungi via WhatsApp Sekarang
+      </a>
+      <p class="text-xs text-slate-500 mt-8">© 2027 RekapKilat.id — Jasa Automasi Alur Kerja & Sistem Bisnis</p>
+    </div>
+  </footer>
+
+  <script>
+    function jalankanSimulasi() {
+      const btn = document.getElementById('btnSimulasi');
+      const tabel = document.getElementById('tabelHasil');
+      const status = document.getElementById('statusSimulasi');
+      btn.innerText = 'Memproses chat...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        tabel.innerHTML = `
+          <tr class="border-b border-slate-200 bg-emerald-50/60">
+            <td class="p-2 font-semibold">Budi</td>
+            <td class="p-2">Nasi Box Ayam Bakar</td>
+            <td class="p-2">15</td>
+            <td class="p-2">Besok 12.00 • Jl. Melati No. 10 Tambun</td>
+          </tr>
+        `;
+        status.classList.remove('hidden');
+        btn.innerText = '✓ Simulasi Selesai (Klik untuk Ulang)';
+        btn.disabled = false;
+      }, 800);
+    }
+  </script>
+</body>
+</html>
